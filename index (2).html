@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eres increíble mi niña preciosa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #0d0d18;
+    --gold: #f2b705;
+    --gold-soft: #f7cf4d;
+    --cream: #fdf6e3;
+    --blush: #f7b8c4;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  body {
+    background-image:
+      linear-gradient(180deg, rgba(6,6,12,0.75) 0%, rgba(6,6,12,0.25) 28%, rgba(6,6,12,0.15) 55%, rgba(6,6,12,0.6) 100%),
+      url("images/fondo-gatos.png");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header {
+    width: 100%;
+    padding: 2.2rem 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .titulo {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    color: var(--cream);
+    font-size: clamp(1.6rem, 4.2vw, 2.9rem);
+    line-height: 1.25;
+    margin: 0;
+    letter-spacing: 0.3px;
+    text-shadow:
+      0 0 12px rgba(242, 183, 5, 0.55),
+      0 0 28px rgba(242, 183, 5, 0.35),
+      0 2px 4px rgba(0,0,0,0.6);
+    animation: brillo 3.2s ease-in-out infinite;
+  }
+
+  .titulo .corazon {
+    display: inline-block;
+    color: var(--blush);
+    animation: latido 1.6s ease-in-out infinite;
+  }
+
+  @keyframes brillo {
+    0%, 100% { text-shadow: 0 0 12px rgba(242,183,5,0.55), 0 0 28px rgba(242,183,5,0.35), 0 2px 4px rgba(0,0,0,0.6); }
+    50%      { text-shadow: 0 0 18px rgba(242,183,5,0.8), 0 0 38px rgba(242,183,5,0.5), 0 2px 4px rgba(0,0,0,0.6); }
+  }
+
+  @keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem 3rem;
+  }
+
+  #contenedor-cajas {
+    width: 100%;
+    max-width: 980px;
+  }
+
+  .cuadricula {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .caja {
+    position: relative;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: rgba(13,13,24,0.55);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    outline-offset: 3px;
+  }
+
+  .caja::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    pointer-events: none;
+  }
+
+  .caja img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .caja:hover,
+  .caja:focus-visible {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+  }
+
+  .caja:hover::after,
+  .caja:focus-visible::after {
+    border-color: var(--gold-soft);
+    box-shadow: 0 0 16px rgba(242,183,5,0.55);
+  }
+
+  .caja:hover img,
+  .caja:focus-visible img {
+    transform: scale(1.06);
+  }
+
+  .caja .brillo-clic {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 1.1rem;
+    filter: drop-shadow(0 0 4px rgba(0,0,0,0.7));
+  }
+
+  /* Modal de mensajes */
+  .overlay-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(6,6,12,0.78);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 100;
+  }
+
+  .overlay-modal.abierto {
+    display: flex;
+  }
+
+  .tarjeta-modal {
+    background: linear-gradient(160deg, #1a1a26 0%, #0d0d18 100%);
+    border: 1px solid rgba(242,183,5,0.35);
+    border-radius: 22px;
+    max-width: 420px;
+    width: 100%;
+    padding: 1.6rem 1.6rem 1.9rem;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(242,183,5,0.25), 0 20px 50px rgba(0,0,0,0.6);
+    position: relative;
+    animation: aparecer 0.35s ease;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: scale(0.9) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .tarjeta-modal img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+
+  .mensaje-modal {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    color: var(--cream);
+    font-size: clamp(1.15rem, 3.2vw, 1.5rem);
+    line-height: 1.4;
+    margin: 0;
+    text-shadow: 0 0 14px rgba(242,183,5,0.45);
+  }
+
+  .cerrar-modal {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--gold-soft);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+  }
+
+  .cerrar-modal:hover {
+    color: var(--cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titulo, .titulo .corazon { animation: none; }
+    .tarjeta-modal { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1 class="titulo">Eres increíble mi niña preciosa <span class="corazon">Te adoro</span> <span class="corazon">♥</span></h1>
+  </header>
+
+  <main>
+    <div id="contenedor-cajas">
+      <div class="cuadricula">
+        <button class="caja" data-imagen="images/gato-tatamepi.png" aria-label="Ver mensaje sorpresa 1">
+          <img src="images/gato-tatamepi.png" alt="Gatita blanca y gatito negro abrazados" loading="lazy">
+          <span class="brillo-clic">✨</span>
+        </button>
+
+        <button class="caja" data-imagen="images/gatos-corazon.png" aria-label="Ver mensaje sorpresa 2">
+          <img src="images/gatos-corazon.png" alt="Gatitos dentro de un corazón" loading="lazy">
+          <span class="brillo-clic">✨</span>
+        </button>
+
+        <button class="caja" data-imagen="images/wall-e-eve.png" aria-label="Ver mensaje sorpresa 3">
+          <img src="images/wall-e-eve.png" alt="Wall-E y Eve compartiendo una vela" loading="lazy">
+          <span class="brillo-clic">✨</span>
+        </button>
+
+        <button class="caja" data-imagen="images/gatos-beso-corazones.png" aria-label="Ver mensaje sorpresa 4">
+          <img src="images/gatos-beso-corazones.png" alt="Gatitos dándose un beso con corazones" loading="lazy">
+          <span class="brillo-clic">✨</span>
+        </button>
+
+        <button class="caja" data-imagen="images/gatos-girasol.png" aria-label="Ver mensaje sorpresa 5">
+          <img src="images/gatos-girasol.png" alt="Gatitos con un girasol entre ellos" loading="lazy">
+          <span class="brillo-clic">✨</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay-modal" id="overlay-modal">
+    <div class="tarjeta-modal" role="dialog" aria-modal="true" aria-live="polite">
+      <button class="cerrar-modal" id="cerrar-modal" aria-label="Cerrar">✕</button>
+      <img id="imagen-modal" src="" alt="">
+      <p class="mensaje-modal" id="mensaje-modal"></p>
+    </div>
+  </div>
+
+  <script>
+    const mensajes = [
+      "Te adoro",
+      "Eres increíble",
+      "Eres asombrosa",
+      "Eres preciosa",
+      "Te mereces el universo todos los días",
+      "Las estrellas envidian tu brillo",
+      "Tienes los ojos más preciosos del universo",
+      "Te amo infinitamente",
+      "Eres el amor de mi alma"
+    ];
+
+    const overlay = document.getElementById('overlay-modal');
+    const imagenModal = document.getElementById('imagen-modal');
+    const mensajeModal = document.getElementById('mensaje-modal');
+    const botonCerrar = document.getElementById('cerrar-modal');
+    const cajas = document.querySelectorAll('.caja');
+
+    let ultimoMensaje = null;
+
+    function elegirMensaje() {
+      let opciones = mensajes;
+      if (mensajes.length > 1) {
+        opciones = mensajes.filter(m => m !== ultimoMensaje);
+      }
+      const elegido = opciones[Math.floor(Math.random() * opciones.length)];
+      ultimoMensaje = elegido;
+      return elegido;
+    }
+
+    function abrirModal(rutaImagen) {
+      imagenModal.src = rutaImagen;
+      mensajeModal.textContent = elegirMensaje();
+      overlay.classList.add('abierto');
+    }
+
+    function cerrarModal() {
+      overlay.classList.remove('abierto');
+    }
+
+    cajas.forEach(caja => {
+      caja.addEventListener('click', () => abrirModal(caja.dataset.imagen));
+    });
+
+    botonCerrar.addEventListener('click', cerrarModal);
+
+    overlay.addEventListener('click', (evento) => {
+      if (evento.target === overlay) cerrarModal();
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') cerrarModal();
+    });
+  </script>
+
+</body>
+</html>
